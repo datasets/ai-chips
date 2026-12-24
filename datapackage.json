@@ -1,7 +1,7 @@
 {
   "name": "ai-chips",
   "title": "AI Chips: Speed, Price and Power",
-  "description": "AI chips have doubled in speed about every 16 months since 2008. Speed, launch price, power draw and memory for 183 chips used for AI, from a 2008 gaming card to the chips of 2026.",
+  "description": "The top speed of AI chips has doubled about every 16 months since 2008, partly by doing sums with shorter, less exact numbers. Speed, launch price, power and memory for more than 180 AI chips.",
   "status": "monitored",
   "keywords": [
     "AI chips",
@@ -82,7 +82,7 @@
           {
             "name": "release_price_usd",
             "type": "number",
-            "description": "Price at release in US dollars, not adjusted for inflation. Known for 60 chips"
+            "description": "Price at release in US dollars, not adjusted for inflation. Known for about a third of the chips"
           },
           {
             "name": "fp64_flops",
@@ -179,7 +179,7 @@
   "views": [
     {
       "name": "speed-over-time",
-      "title": "AI chips have doubled in speed about every 16 months since 2008",
+      "title": "The top speed of AI chips has doubled about every 16 months since 2008",
       "description": "Top speed of each chip by release date. Each gridline up is ten times faster. Part of the gain comes from doing sums with shorter, less exact numbers.",
       "resources": [
         "ai-chips"
