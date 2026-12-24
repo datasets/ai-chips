@@ -1,0 +1,10 @@
+{
+  "retrieved": "2026-12-24",
+  "files": {
+    "ml_hardware.csv": {
+      "url": "https://epoch.ai/data/ml_hardware.csv",
+      "bytes": 104256,
+      "sha256": "23a541aa1aa93bcb85110024b34b74e4d489d1ffcf342d9385730a410c1c3a93"
+    }
+  }
+}

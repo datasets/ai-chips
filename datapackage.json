@@ -1,0 +1,284 @@
+{
+  "name": "ai-chips",
+  "title": "AI Chips: Speed, Price and Power",
+  "description": "AI chips have doubled in speed about every 16 months since 2008. Speed, launch price, power draw and memory for 183 chips used for AI, from a 2008 gaming card to the chips of 2026.",
+  "status": "monitored",
+  "keywords": [
+    "AI chips",
+    "GPU comparison data",
+    "GPU price performance",
+    "NVIDIA GPU specs dataset",
+    "TPU specs",
+    "AI hardware",
+    "computing power",
+    "Epoch AI"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0. Credit Epoch AI, 'Data on machine learning hardware', https://epoch.ai/data/machine-learning-hardware",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Epoch AI, machine learning hardware (CSV)",
+      "path": "https://epoch.ai/data/ml_hardware.csv"
+    },
+    {
+      "title": "Epoch AI, Data on machine learning hardware",
+      "path": "https://epoch.ai/data/machine-learning-hardware"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "weekly",
+    "maxLagDays": 180,
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "ai-chips": {
+          "key": "chip",
+          "minRows": 170,
+          "maxKeyLoss": 0.05
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "path": "data/ai-chips.csv",
+      "name": "ai-chips",
+      "title": "Each AI chip",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "chip",
+            "type": "string",
+            "description": "Chip, as Epoch AI names it"
+          },
+          {
+            "name": "manufacturer",
+            "type": "string",
+            "description": "Company that designed it"
+          },
+          {
+            "name": "type",
+            "type": "string",
+            "description": "Kind of chip, for example GPU or TPU"
+          },
+          {
+            "name": "release_date",
+            "type": "date",
+            "description": "Release date. Blank where Epoch gives none"
+          },
+          {
+            "name": "foundry",
+            "type": "string",
+            "description": "Company that manufactures it"
+          },
+          {
+            "name": "release_price_usd",
+            "type": "number",
+            "description": "Price at release in US dollars, not adjusted for inflation. Known for 60 chips"
+          },
+          {
+            "name": "fp64_flops",
+            "type": "number",
+            "description": "Peak speed in operations per second on 64-bit numbers. Blank where not known or not supported"
+          },
+          {
+            "name": "fp32_flops",
+            "type": "number",
+            "description": "Peak speed in operations per second on 32-bit numbers. Blank where not known or not supported"
+          },
+          {
+            "name": "tf32_flops",
+            "type": "number",
+            "description": "Peak speed in operations per second on NVIDIA's shortened 32-bit format (TF32). Blank where not known or not supported"
+          },
+          {
+            "name": "fp16_flops",
+            "type": "number",
+            "description": "Peak speed in operations per second on 16-bit numbers. Blank where not known or not supported"
+          },
+          {
+            "name": "tensor_fp16_flops",
+            "type": "number",
+            "description": "Peak speed in operations per second on 16-bit numbers using the chip's AI circuits. Blank where not known or not supported"
+          },
+          {
+            "name": "fp8_flops",
+            "type": "number",
+            "description": "Peak speed in operations per second on 8-bit numbers. Blank where not known or not supported"
+          },
+          {
+            "name": "fp4_flops",
+            "type": "number",
+            "description": "Peak speed in operations per second on 4-bit numbers. Blank where not known or not supported"
+          },
+          {
+            "name": "int16_ops",
+            "type": "number",
+            "description": "Peak speed in operations per second on 16-bit whole numbers. Blank where not known or not supported"
+          },
+          {
+            "name": "int8_ops",
+            "type": "number",
+            "description": "Peak speed in operations per second on 8-bit whole numbers. Blank where not known or not supported"
+          },
+          {
+            "name": "int4_ops",
+            "type": "number",
+            "description": "Peak speed in operations per second on 4-bit whole numbers. Blank where not known or not supported"
+          },
+          {
+            "name": "max_ops",
+            "type": "number",
+            "description": "Highest speed Epoch records for the chip in any number format, in operations per second. Newer chips reach it with shorter numbers"
+          },
+          {
+            "name": "power_w",
+            "type": "number",
+            "description": "Maximum design power in watts"
+          },
+          {
+            "name": "memory_bytes",
+            "type": "number",
+            "description": "Memory in bytes"
+          },
+          {
+            "name": "memory_bandwidth_bytes_per_s",
+            "type": "number",
+            "description": "How fast the chip can read its memory, in bytes per second"
+          },
+          {
+            "name": "process_nm",
+            "type": "number",
+            "description": "Manufacturing process name in nanometres"
+          },
+          {
+            "name": "die_mm2",
+            "type": "number",
+            "description": "Area of the chip in square millimetres"
+          },
+          {
+            "name": "transistors_millions",
+            "type": "number",
+            "description": "Transistors, in millions"
+          }
+        ],
+        "primaryKey": [
+          "chip"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "speed-over-time",
+      "title": "AI chips have doubled in speed about every 16 months since 2008",
+      "description": "Top speed of each chip by release date. Each gridline up is ten times faster. Part of the gain comes from doing sums with shorter, less exact numbers.",
+      "resources": [
+        "ai-chips"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "filter": "isValid(datum.release_date) && datum.release_date != '' && isValid(datum.max_ops) && datum.max_ops != ''"
+          },
+          {
+            "calculate": "toDate(datum.release_date)",
+            "as": "d"
+          },
+          {
+            "calculate": "toNumber(datum.max_ops)/1e12",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.manufacturer == 'NVIDIA' ? 'NVIDIA' : 'Other makers'",
+            "as": "maker"
+          }
+        ],
+        "mark": {
+          "type": "point",
+          "filled": true,
+          "size": 42,
+          "opacity": 0.75
+        },
+        "encoding": {
+          "x": {
+            "field": "d",
+            "type": "temporal",
+            "axis": {
+              "title": null,
+              "format": "%Y",
+              "tickCount": 8
+            }
+          },
+          "y": {
+            "field": "v",
+            "type": "quantitative",
+            "scale": {
+              "type": "log"
+            },
+            "axis": {
+              "title": "Trillion operations per second",
+              "format": ",",
+              "values": [
+                0.1,
+                1,
+                10,
+                100,
+                1000,
+                10000,
+                100000
+              ]
+            }
+          },
+          "color": {
+            "field": "maker",
+            "type": "nominal",
+            "title": null,
+            "scale": {
+              "domain": [
+                "NVIDIA",
+                "Other makers"
+              ],
+              "range": [
+                "#111827",
+                "#d97706"
+              ]
+            },
+            "legend": {
+              "orient": "top"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "chip",
+              "title": "Chip"
+            },
+            {
+              "field": "d",
+              "type": "temporal",
+              "title": "Released",
+              "format": "%b %Y"
+            },
+            {
+              "field": "v",
+              "type": "quantitative",
+              "title": "Trillion operations a second",
+              "format": ",.1f"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
