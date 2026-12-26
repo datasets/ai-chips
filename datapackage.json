@@ -1,7 +1,7 @@
 {
   "name": "ai-chips",
   "title": "AI Chips: Speed, Price and Power",
-  "description": "The top speed of AI chips has doubled about every 16 months since 2008, partly by doing sums with shorter, less exact numbers. Speed, launch price, power and memory for more than 180 AI chips.",
+  "description": "AI chips' peak speeds have doubled about every 16 months since 2008, partly by doing sums with shorter, less exact numbers. Speed, launch price, power and memory for more than 180 AI chips.",
   "status": "monitored",
   "keywords": [
     "AI chips",
@@ -179,8 +179,8 @@
   "views": [
     {
       "name": "speed-over-time",
-      "title": "The top speed of AI chips has doubled about every 16 months since 2008",
-      "description": "Top speed of each chip by release date. Each gridline up is ten times faster. Part of the gain comes from doing sums with shorter, less exact numbers.",
+      "title": "AI chips' peak speeds have doubled about every 16 months since 2008",
+      "description": "Peak speed of each chip by release date; 16 months is the trend across all chips, not only the fastest. Each gridline up is ten times faster. Part of the gain comes from doing sums with shorter, less exact numbers.",
       "resources": [
         "ai-chips"
       ],
