@@ -1,4 +1,4 @@
-The top speed of AI chips has doubled about every 16 months since 2008, partly because chips now do sums with shorter, less exact numbers. On like-for-like 32-bit sums it has taken nearly three years to double. The first chip here, an NVIDIA gaming card from June 2008, managed 0.6 trillion operations a second. AMD's Instinct MI455X, from July 2026, manages 40,000 trillion. The table covers 183 chips. Figures quoted here are from the download of 24 December 2026.
+AI chips' peak speeds have doubled about every 16 months since 2008, counting fast chips and slow ones alike, partly because chips now do sums with shorter, less exact numbers. On like-for-like 32-bit sums it has taken nearly three years to double. The first chip here, an NVIDIA gaming card from June 2008, managed 0.6 trillion operations a second. AMD's Instinct MI455X, from July 2026, manages 40,000 trillion. The table covers 183 chips. Figures quoted here are from the download of 24 December 2026.
 
 ## What stands out
 
